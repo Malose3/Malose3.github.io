@@ -1,4 +1,4 @@
-/* Manuel López Serrano · portfolio · interacciones (v4)
+/* Manuel López Serrano · portfolio · interacciones (v5)
    JavaScript vanilla, sin dependencias. Cada módulo se degrada con elegancia. */
 (() => {
   "use strict";
@@ -609,11 +609,109 @@
     }
   }
 
+
+  /* ---------------- Ojos del retrato ilustrado: siguen el puntero ---------------- */
+  function initEyes() {
+    const svg = document.querySelector(".portrait__eyes");
+    const hero = document.querySelector(".hero");
+    if (!svg) return;
+    const eyes = [...svg.querySelectorAll("[data-eye]")].map((g) => ({
+      iris: g.querySelector(".eye-iris"),
+      origin: g.querySelector(".eye-origin"),
+      maxX: Number(g.dataset.maxX) || 6,
+      maxY: Number(g.dataset.maxY) || 3.4,
+      x: 0, y: 0, tx: 0, ty: 0
+    }));
+    if (!eyes.length || eyes.some((e) => !e.iris || !e.origin)) return;
+
+    const REACH = 280;
+    const TRACK_MS = 90;
+    const RETURN_MS = 200;
+    let last = 0, raf = 0, hasPointer = false, visible = true;
+    let ptrX = 0, ptrY = 0;
+    const touchIds = new Set();
+
+    function aim() {
+      eyes.forEach((e) => {
+        const r = e.origin.getBoundingClientRect();
+        if (!r.width && !r.height) { e.tx = 0; e.ty = 0; return; }
+        const ex = r.left + r.width / 2;
+        const ey = r.top + r.height / 2;
+        const dx = ptrX - ex;
+        const dy = ptrY - ey;
+        const dist = Math.hypot(dx, dy);
+        const reach = Math.min(1, dist / REACH);
+        const inv = dist || 1;
+        e.tx = (dx / inv) * e.maxX * reach;
+        e.ty = (dy / inv) * e.maxY * reach;
+      });
+    }
+    function apply(e) {
+      e.iris.setAttribute("transform", `translate(${e.x.toFixed(2)} ${e.y.toFixed(2)})`);
+    }
+    function reset() {
+      eyes.forEach((e) => { e.x = e.y = e.tx = e.ty = 0; apply(e); });
+    }
+    function frame(now) {
+      raf = 0;
+      if (reduceMotion) { reset(); return; }
+      const dt = Math.min(64, now - (last || now));
+      last = now;
+      if (hasPointer) aim();
+      else eyes.forEach((e) => { e.tx = 0; e.ty = 0; });
+      const k = 1 - Math.exp(-dt / (hasPointer ? TRACK_MS : RETURN_MS));
+      let moving = false;
+      eyes.forEach((e) => {
+        e.x += (e.tx - e.x) * k;
+        e.y += (e.ty - e.y) * k;
+        if (Math.abs(e.x - e.tx) > 0.02 || Math.abs(e.y - e.ty) > 0.02 || Math.abs(e.x) > 0.02 || Math.abs(e.y) > 0.02) moving = true;
+        apply(e);
+      });
+      if (visible && (hasPointer || moving)) raf = requestAnimationFrame(frame);
+    }
+    function start() {
+      if (!raf && visible && !reduceMotion) { last = 0; raf = requestAnimationFrame(frame); }
+    }
+
+    window.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch" && !touchIds.has(e.pointerId)) return;
+      ptrX = e.clientX; ptrY = e.clientY;
+      hasPointer = true;
+      start();
+    }, { passive: true });
+    window.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "touch") return;
+      touchIds.add(e.pointerId);
+      ptrX = e.clientX; ptrY = e.clientY;
+      hasPointer = true;
+      start();
+    }, { passive: true });
+    const endTouch = (e) => {
+      if (e.pointerType !== "touch") return;
+      touchIds.delete(e.pointerId);
+      if (!touchIds.size) { hasPointer = false; start(); }
+    };
+    window.addEventListener("pointerup", endTouch, { passive: true });
+    window.addEventListener("pointercancel", endTouch, { passive: true });
+    document.documentElement.addEventListener("mouseleave", () => {
+      if (!touchIds.size) { hasPointer = false; start(); }
+    });
+
+    if (hero && "IntersectionObserver" in window) {
+      new IntersectionObserver(([en]) => {
+        visible = en.isIntersecting;
+        if (visible) start();
+      }).observe(hero);
+    }
+    if (reduceMotion) reset();
+  }
+
   const boot = () => {
     initMenu();
     initActiveNav();
     initHeader();
     initPortrait();
+    initEyes();
     initLines();
     initReveal();
     initMarquee();

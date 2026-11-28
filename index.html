@@ -6,7 +6,7 @@
   <title>Manuel López Serrano · Junior AI &amp; Automation (en transición a IT/IA)</title>
   <meta name="description" content="Portfolio de Manuel López Serrano: transición a IT/IA, proyectos de aprendizaje con desarrollo asistido por IA y automatización. Proyectos públicos en GitHub.">
   <meta name="theme-color" content="#f2ede3">
-  <meta property="og:image" content="https://malose3.github.io/assets/img/manuel-portrait.jpg">
+  <meta property="og:image" content="https://malose3.github.io/assets/img/manuel-illustration-base.jpg">
   <link rel="canonical" href="https://malose3.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
@@ -14,7 +14,7 @@
   <meta property="og:description" content="Transición a IT/IA: proyectos de aprendizaje, desarrollo asistido por IA y automatización.">
   <meta property="og:url" content="https://malose3.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23141310'/%3E%3Ccircle cx='38' cy='28' r='11' fill='%23e0482a'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="assets/img/manuel-portrait.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/img/manuel-illustration-base.webp" type="image/webp">
   <link rel="stylesheet" href="assets/css/site.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -62,11 +62,46 @@
           <div class="portrait" id="portrait">
             <div class="portrait__backdrop" aria-hidden="true"></div>
             <figure class="portrait__frame">
-              <picture>
-                <source srcset="assets/img/manuel-portrait.webp" type="image/webp">
-                <img src="assets/img/manuel-portrait.jpg" width="960" height="1200" fetchpriority="high" decoding="async"
-                     alt="Retrato de Manuel López Serrano sobre fondo claro, con chaqueta negra y camiseta marrón.">
-              </picture>
+              <div class="portrait__art">
+                <picture>
+                  <source srcset="assets/img/manuel-illustration-base.webp" type="image/webp">
+                  <img src="assets/img/manuel-illustration-base.jpg" width="896" height="1200" fetchpriority="high" decoding="async"
+                       alt="Retrato ilustrado de Manuel López Serrano">
+                </picture>
+                <svg class="portrait__eyes" viewBox="0 0 896 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                  <defs>
+                    <clipPath id="eye-clip-l" clipPathUnits="userSpaceOnUse">
+                      <polygon points="339.5,361 344,356.5 349,352.5 355,349.5 360,348.5 366.5,348.5 373,348.5 379,349.5 385,352 391,356 396,360.5 398,364 395,367 389,369 381,370 373,370 366.5,369.5 358,369.5 350,368.5 344,366.5 340.5,363.5"/>
+                    </clipPath>
+                    <clipPath id="eye-clip-r" clipPathUnits="userSpaceOnUse">
+                      <polygon points="490,360 495,355 500,351.5 506,349 512,348.5 521,348.5 530,348.5 536,349.5 543,353 549,358 554,362 549,364.5 541,366.5 532,368 521,368.5 510,367.5 500,365.5 493,363"/>
+                    </clipPath>
+                    <pattern id="iris-halftone" patternUnits="userSpaceOnUse" width="2.6" height="2.6" patternTransform="rotate(28)">
+                      <circle cx="1.1" cy="1.1" r=".55" fill="#0a1a0e" fill-opacity=".42"/>
+                    </pattern>
+                  </defs>
+                  <g class="eye" data-eye="l" data-max-x="6.2" data-max-y="3.4" clip-path="url(#eye-clip-l)">
+                    <circle class="eye-origin" cx="366.5" cy="353.8" r="15.5" fill="transparent"/>
+                    <g class="eye-iris">
+                      <circle cx="366.5" cy="353.8" r="15.5" fill="#1c3c22"/>
+                      <circle cx="366.5" cy="353.8" r="15.5" fill="url(#iris-halftone)"/>
+                      <circle cx="366.5" cy="353.8" r="14.6" fill="none" stroke="#0d2414" stroke-width="1.6"/>
+                      <circle cx="366.5" cy="353.8" r="6.2" fill="#0a1a0e"/>
+                      <circle cx="368.5" cy="349.8" r="2.5" fill="#f4f0e2"/>
+                    </g>
+                  </g>
+                  <g class="eye" data-eye="r" data-max-x="6.2" data-max-y="3.4" clip-path="url(#eye-clip-r)">
+                    <circle class="eye-origin" cx="521" cy="353" r="15.2" fill="transparent"/>
+                    <g class="eye-iris">
+                      <circle cx="521" cy="353" r="15.2" fill="#173c1c"/>
+                      <circle cx="521" cy="353" r="15.2" fill="url(#iris-halftone)"/>
+                      <circle cx="521" cy="353" r="14.3" fill="none" stroke="#0a2212" stroke-width="1.6"/>
+                      <circle cx="521" cy="353" r="6.1" fill="#08150a"/>
+                      <circle cx="520" cy="349.8" r="2.5" fill="#f4f0e2"/>
+                    </g>
+                  </g>
+                </svg>
+              </div>
               <figcaption class="portrait__caption"><span>Manuel L. S.</span><span>2026</span></figcaption>
             </figure>
             <svg class="seal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
